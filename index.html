@@ -1,0 +1,967 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>스마트폰 사진 1장으로 상세페이지와 AI 연출컷 | 디테일랩 DETAIL LAB</title>
+<meta name="description" content="스튜디오 촬영 없이 스마트폰 사진 한 장으로 AI 연출컷과 모바일 상세페이지를 제작합니다. 영업일 기준 48시간 내 초안, 스탠다드 29만·디럭스 49만·프리미엄 99만 원(VAT 포함). 무료 자가진단으로 맞는 패키지를 확인해 보세요.">
+<meta name="theme-color" content="#F6F1E7">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:title" content="스마트폰 사진 1장으로 상세페이지와 AI 연출컷 | 디테일랩">
+<meta property="og:description" content="어수선한 폰 사진 1장을 AI 연출컷과 모바일 상세페이지로. 영업일 48시간 내 초안. 크몽에서 안전하게 의뢰하세요.">
+<meta property="og:image" content="assets/kmong-thumb-652x488.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23162A23'/%3E%3Ctext x='32' y='44' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='800' fill='%23FFF9F2' text-anchor='middle'%3ED%3C/text%3E%3C/svg%3E">
+<style>
+  /* ---------- Pretendard (SIL Open Font License 1.1) ---------- */
+  @font-face{font-family:"Pretendard";font-weight:400;font-display:swap;src:url("./fonts/Pretendard-Regular.woff2") format("woff2");}
+  @font-face{font-family:"Pretendard";font-weight:600;font-display:swap;src:url("./fonts/Pretendard-SemiBold.woff2") format("woff2");}
+  @font-face{font-family:"Pretendard";font-weight:700;font-display:swap;src:url("./fonts/Pretendard-Bold.woff2") format("woff2");}
+  @font-face{font-family:"Pretendard";font-weight:800;font-display:swap;src:url("./fonts/Pretendard-ExtraBold.woff2") format("woff2");}
+
+  :root{
+    --cream:#F6F1E7; --cream-2:#F1E7D7; --paper:#FFFDF8; --white:#FFFFFF;
+    --ink:#1B2A23; --ink-2:#3A473F; --muted:#6E6A5F;
+    --green:#162A23; --green-2:#20382F; --green-deep:#10201A;
+    --terra:#BD5731; --terra-deep:#9E4626; --terra-soft:#F2D9C9; --terra-tint:#FBEFE7;
+    --sage:#95AC93; --sage-tint:#E8EDE3;
+    --line:#E5D9C5; --line-strong:#D2C2A8;
+    --radius:26px; --radius-s:16px;
+    --shadow:0 26px 56px -28px rgba(27,42,35,.34);
+    --shadow-s:0 14px 32px -18px rgba(27,42,35,.26);
+    --max:1120px;
+  }
+  *,*::before,*::after{box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    color:var(--ink);
+    font-family:"Pretendard",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
+    font-size:16px; line-height:1.65; letter-spacing:-.01em;
+    word-break:keep-all; overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased; text-rendering:optimizeLegibility;
+    background:
+      radial-gradient(900px 540px at 90% -4%, #E3E4D8 0%, rgba(227,228,216,0) 62%),
+      radial-gradient(780px 500px at -8% 20%, #F4E5D5 0%, rgba(244,229,213,0) 58%),
+      linear-gradient(180deg,#F8F3EA 0%, #F5EFE4 100%);
+    overflow-x:hidden;
+  }
+  img{display:block;max-width:100%;height:auto}
+  a{color:inherit}
+  button{font-family:inherit}
+  ::selection{background:#EBC7B3;color:#3A1F14}
+  :focus-visible{outline:2.5px solid var(--terra);outline-offset:3px;border-radius:6px}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+  .wrap{width:min(var(--max), 100% - 40px);margin-inline:auto}
+  .section{padding:64px 0;position:relative}
+  .band{background:linear-gradient(180deg,#F1E7D7 0%,#F5EEE2 100%);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:800;letter-spacing:.16em;color:var(--terra);text-transform:uppercase}
+  .eyebrow::before{content:"";width:18px;height:2px;background:var(--terra);border-radius:2px}
+  h1,h2,h3{margin:0;color:var(--green);letter-spacing:-.03em}
+  h2{font-size:clamp(26px, 3.6vw, 40px);font-weight:800;line-height:1.24;margin-top:10px}
+  .sub{margin:14px 0 0;font-size:16px;line-height:1.75;color:var(--muted);max-width:46em}
+  .sec-head{max-width:760px}
+
+  /* ---------- buttons ---------- */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    min-height:52px;padding:0 24px;border-radius:16px;border:0;
+    font-size:16px;font-weight:800;letter-spacing:-.01em;line-height:1.2;
+    text-decoration:none;cursor:pointer;white-space:nowrap;
+    transition:transform .12s ease, background-color .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .btn svg{flex:0 0 auto}
+  .btn:active{transform:translateY(1px)}
+  .btn-primary{background:var(--terra);color:#FFF8F2;box-shadow:0 16px 30px -14px rgba(189,87,49,.7)}
+  .btn-primary:hover{background:var(--terra-deep)}
+  .btn-ghost{background:rgba(255,253,248,.7);color:var(--green);border:1.5px solid var(--line-strong)}
+  .btn-ghost:hover{background:var(--paper);border-color:var(--ink-2)}
+  .btn-dark{background:var(--green);color:#FFF6EB;box-shadow:0 16px 30px -16px rgba(22,42,35,.65)}
+  .btn-dark:hover{background:var(--green-2)}
+  .btn-cream{background:#FFF6EB;color:var(--green)}
+  .btn-cream:hover{background:#FFFFFF}
+  .btn-sm{min-height:46px;padding:0 16px;font-size:14px;border-radius:13px}
+  .btn-block{width:100%}
+
+  /* ---------- topbar ---------- */
+  .topbar{position:sticky;top:0;z-index:60;background:rgba(246,241,231,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(213,197,171,.55)}
+  .topbar-in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:62px}
+  .brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none}
+  .brand-mark{width:32px;height:32px;border-radius:10px;background:var(--green);color:#FFF7ED;display:grid;place-items:center;font-size:16px;font-weight:800;letter-spacing:0}
+  .brand-name{display:flex;flex-direction:column;line-height:1.1;font-weight:800;font-size:16.5px;letter-spacing:-.02em;color:var(--green)}
+  .brand-name small{font-size:9.5px;font-weight:700;letter-spacing:.16em;color:var(--muted);margin-top:3px}
+  .nav{display:none;align-items:center;gap:26px}
+  .nav a{font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none;padding:6px 0;border-bottom:2px solid transparent;transition:color .15s, border-color .15s}
+  .nav a:hover{color:var(--terra);border-color:var(--terra)}
+  .top-cta{display:none;min-height:42px;padding:0 16px;font-size:13.5px;border-radius:12px}
+
+  /* ---------- hero ---------- */
+  .hero{padding:40px 0 52px}
+  section[id],article[id]{scroll-margin-top:82px}
+  .hero-grid{display:grid;grid-template-columns:1fr;gap:34px;align-items:center}
+  .hero-pill{display:inline-flex;align-items:center;gap:8px;background:rgba(255,253,248,.85);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:12.5px;font-weight:700;color:var(--ink-2);box-shadow:0 8px 18px -12px rgba(27,42,35,.35)}
+  .hero-pill i{width:7px;height:7px;border-radius:50%;background:var(--terra);flex:0 0 auto}
+  h1{margin-top:18px;font-size:clamp(30px, 4.1vw, 50px);font-weight:800;line-height:1.18;letter-spacing:-.038em;word-break:keep-all}
+  h1 em{font-style:normal;color:var(--terra)}
+  .hero-lead{margin:18px 0 0;font-size:16.5px;line-height:1.78;color:var(--ink-2);max-width:33em}
+  .hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;padding:0;list-style:none}
+  .chips li{display:inline-flex;align-items:center;gap:6px;background:rgba(255,253,248,.8);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:12.5px;font-weight:700;color:var(--ink-2)}
+  .chips li svg{color:var(--terra)}
+
+  /* before / after slider */
+  .ba{margin-top:8px}
+  .ba-frame{position:relative;aspect-ratio:4/3;border-radius:26px;overflow:hidden;border:6px solid var(--paper);background:#E7DDCB;box-shadow:var(--shadow);cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+  .ba-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+  .ba-layer-before{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--pos,55%)) 0 0);will-change:clip-path;z-index:2}
+  .ba-tag{position:absolute;top:14px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:999px;font-size:11.5px;font-weight:800;letter-spacing:.02em;line-height:1.2;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);white-space:nowrap}
+  .ba-tag i{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block}
+  .ba-tag .tag-sub{font-weight:700;opacity:.9}
+  .ba-tag.before{left:14px;background:rgba(20,24,22,.82);color:#F6F1E7}
+  .ba-tag.after{right:14px;background:var(--terra);color:#FFF8F2;z-index:3;box-shadow:0 8px 18px -8px rgba(0,0,0,.4)}
+  .ba-divider{position:absolute;top:0;bottom:0;left:var(--pos,55%);width:2px;transform:translateX(-1px);background:rgba(255,253,248,.95);box-shadow:0 0 0 1px rgba(27,42,35,.14);z-index:4;pointer-events:none}
+  .ba-handle{position:absolute;top:50%;left:var(--pos,55%);transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;background:var(--paper);border:2px solid var(--terra);color:var(--terra);display:grid;place-items:center;box-shadow:0 10px 22px -8px rgba(0,0,0,.45);cursor:ew-resize;z-index:5;padding:0}
+  .ba-handle:hover{background:#FFF}
+  .ba-hint{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:12px;font-size:12.5px;font-weight:700;color:var(--muted)}
+  .ba-caption{margin:6px 0 0;text-align:center;font-size:11.5px;color:#8C877B}
+
+  /* ---------- compare ---------- */
+  .figure{margin:30px 0 0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:var(--shadow)}
+  .figure img{width:100%}
+  .figure figcaption{padding:12px 18px;font-size:12px;color:var(--muted);border-top:1px solid var(--line);background:#FCF8F0;text-align:center}
+  .cards-3{display:grid;grid-template-columns:1fr;gap:14px;margin-top:26px}
+  .point{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:var(--shadow-s)}
+  .point .num{font-size:12px;font-weight:800;letter-spacing:.14em;color:var(--terra)}
+  .point h3{margin-top:8px;font-size:18px;font-weight:800}
+  .point p{margin:8px 0 0;font-size:14.5px;line-height:1.72;color:var(--muted)}
+  .notice{margin-top:20px;padding:15px 18px;border-left:3px solid var(--terra);border-radius:0 14px 14px 0;background:var(--terra-tint);font-size:13.5px;line-height:1.72;color:#69493A}
+  .notice b{color:#4E3023}
+  .more{margin-top:18px}
+  .more summary{display:inline-flex;align-items:center;gap:8px;cursor:pointer;padding:11px 16px;border:1px dashed var(--line-strong);border-radius:999px;font-size:13.5px;font-weight:700;color:var(--ink-2);list-style:none;user-select:none}
+  .more summary::-webkit-details-marker{display:none}
+  .more summary::after{content:"+";font-size:16px;font-weight:800;color:var(--terra);line-height:1}
+  .more[open] summary::after{content:"–"}
+  .more[open] summary{margin-bottom:16px}
+  .more-card{max-width:420px;margin-inline:auto;border-radius:22px;overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow-s);background:var(--paper)}
+  .more-card img{width:100%}
+  .more-card figcaption{padding:10px 14px;font-size:12px;color:var(--muted);text-align:center;border-top:1px solid var(--line)}
+
+  /* ---------- process ---------- */
+  .steps{display:grid;grid-template-columns:1fr;gap:14px;margin-top:30px;counter-reset:step}
+  .step{position:relative;background:var(--paper);border:1px solid var(--line);border-radius:22px;padding:24px 22px;box-shadow:var(--shadow-s)}
+  .step .n{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--sage-tint);color:#2F4433;font-size:14px;font-weight:800;letter-spacing:.02em}
+  .step h3{margin-top:16px;font-size:18px;font-weight:800}
+  .step p{margin:8px 0 0;font-size:14.5px;line-height:1.72;color:var(--muted)}
+  .process-2{display:grid;grid-template-columns:1fr;gap:18px;margin-top:20px}
+  .prep{background:var(--green);color:#E8EEE8;border-radius:26px;padding:28px 24px;box-shadow:0 28px 52px -30px rgba(22,42,35,.65)}
+  .prep .pill{display:inline-flex;align-items:center;gap:7px;background:rgba(240,183,156,.14);color:#F2C3AC;border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:800;letter-spacing:.04em}
+  .prep .pill i{width:6px;height:6px;border-radius:50%;background:#E9A582}
+  .prep h3{margin-top:14px;color:#FFF8F0;font-size:21px;line-height:1.4}
+  .prep ul{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:11px}
+  .prep li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.62;color:#D9E2DA}
+  .prep li svg{flex:0 0 auto;margin-top:4px;color:#9EBE9A}
+  .prep li b{color:#FFF8F0;font-weight:700}
+  .prep .fine{margin:18px 0 0;padding-top:14px;border-top:1px solid rgba(255,255,255,.13);font-size:12px;line-height:1.7;color:#A8B8AF}
+  .process-2 .figure{margin:0;display:flex;flex-direction:column}
+  .process-2 .figure img{flex:1;object-fit:cover}
+
+  /* ---------- self check ---------- */
+  .check-shell{background:linear-gradient(180deg,#FFFDF8 0%,#FAF4E9 100%);border:1px solid var(--line);border-radius:32px;padding:28px 20px;box-shadow:var(--shadow)}
+  .check-grid{display:grid;grid-template-columns:1fr;gap:24px}
+  .cl-list{display:grid;gap:10px;margin-top:22px}
+  .cl-item{position:relative;display:flex;align-items:flex-start;gap:13px;padding:15px 15px;background:#FFFFFF;border:1.5px solid var(--line);border-radius:16px;cursor:pointer;transition:border-color .15s ease, background-color .15s ease, box-shadow .15s ease}
+  .cl-item:hover{border-color:var(--line-strong)}
+  .cl-item:has(.cl-input:checked){border-color:var(--terra);background:var(--terra-tint);box-shadow:0 10px 22px -18px rgba(189,87,49,.6)}
+  .cl-input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+  .cl-box{flex:0 0 auto;width:26px;height:26px;margin-top:1px;border-radius:8px;border:2px solid #C9BAA3;background:#FFF;display:grid;place-items:center;color:#FFF8F2;transition:background-color .15s ease, border-color .15s ease}
+  .cl-box svg{opacity:0;transition:opacity .12s ease}
+  .cl-input:checked + .cl-box{background:var(--terra);border-color:var(--terra)}
+  .cl-input:checked + .cl-box svg{opacity:1}
+  .cl-input:focus-visible + .cl-box{outline:2.5px solid var(--terra);outline-offset:3px}
+  .cl-text{display:flex;flex-direction:column;gap:3px}
+  .cl-text strong{font-size:15px;font-weight:700;line-height:1.5;color:var(--ink)}
+  .cl-text small{font-size:12.5px;line-height:1.55;color:var(--muted)}
+  .cl-tools{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;flex-wrap:wrap}
+  .cl-count{font-size:12.5px;font-weight:700;color:var(--muted)}
+  .cl-reset{background:none;border:0;padding:6px 2px;font-size:12.5px;font-weight:700;color:var(--terra-deep);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+
+  .result{background:var(--green);color:#EAF0EA;border-radius:26px;padding:26px 22px;box-shadow:0 30px 56px -30px rgba(22,42,35,.7);position:relative;overflow:hidden}
+  .result::after{content:"";position:absolute;right:-70px;top:-70px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(189,87,49,.32) 0%,rgba(189,87,49,0) 68%);pointer-events:none}
+  .res-top{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;position:relative;z-index:1}
+  .res-label{font-size:12px;font-weight:800;letter-spacing:.12em;color:#9FB1A6}
+  .res-score{display:flex;align-items:baseline;gap:6px;margin-top:4px}
+  .res-score b{font-size:46px;line-height:1;font-weight:800;color:#FFF8F0;letter-spacing:-.02em}
+  .res-score span{font-size:15px;font-weight:700;color:#A8B8AF}
+  .res-dots{display:flex;gap:6px;margin-bottom:6px}
+  .res-dots i{width:10px;height:10px;border-radius:50%;background:rgba(255,255,255,.16);transition:background-color .2s ease, transform .2s ease}
+  .res-dots i.on{background:#E88E60;transform:scale(1.08)}
+  .res-bar{height:7px;border-radius:999px;background:rgba(255,255,255,.13);margin-top:16px;overflow:hidden;position:relative;z-index:1}
+  .res-bar i{display:block;height:100%;width:0%;border-radius:999px;background:linear-gradient(90deg,#D97748,#F3AE87);transition:width .35s ease}
+  .res-body{margin-top:20px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);position:relative;z-index:1}
+  .res-tier{display:inline-flex;align-items:center;gap:7px;background:rgba(240,183,156,.14);border:1px solid rgba(240,183,156,.28);color:#F2C3AC;border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:800;letter-spacing:.02em}
+  .res-price{margin-top:12px;font-size:30px;font-weight:800;letter-spacing:-.03em;color:#FFF8F0;line-height:1.2}
+  .res-price small{display:block;margin-top:4px;font-size:12.5px;font-weight:600;letter-spacing:0;color:#A8B8AF}
+  .res-lines{margin:14px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+  .res-lines li{font-size:14.5px;line-height:1.66;color:#DDE6DE}
+  .res-lines li:first-child{color:#FFF8F0;font-weight:700}
+  .res-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+  .res-privacy{display:flex;gap:8px;align-items:flex-start;margin-top:16px;font-size:11.5px;line-height:1.6;color:#9FB1A6}
+  .res-privacy svg{flex:0 0 auto;margin-top:2px}
+
+  /* ---------- packages ---------- */
+  .tiers{display:grid;grid-template-columns:1fr;gap:16px;margin-top:30px;align-items:stretch}
+  .tier{display:flex;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:26px;padding:26px 22px;box-shadow:var(--shadow-s);position:relative}
+  .tier-label{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;background:var(--sage-tint);color:#3D5340;border-radius:999px;padding:5px 12px;font-size:11px;font-weight:800;letter-spacing:.14em}
+  .tier-label i{width:6px;height:6px;border-radius:50%;background:var(--sage)}
+  .tier h3{margin-top:14px;font-size:20px;font-weight:800;line-height:1.38}
+  .tier-price{margin-top:12px;font-size:36px;font-weight:800;letter-spacing:-.03em;line-height:1.15;color:var(--green)}
+  .tier-price small{display:block;margin-top:5px;font-size:12.5px;font-weight:600;letter-spacing:0;color:var(--muted)}
+  .tier-meta{margin-top:14px;padding-top:13px;border-top:1px solid var(--line);font-size:13px;font-weight:700;color:var(--ink-2)}
+  .tier ul{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:0}
+  .tier li{display:flex;gap:10px;align-items:flex-start;padding:10px 0;font-size:14.5px;line-height:1.55;color:var(--ink-2);border-bottom:1px solid rgba(229,217,197,.65)}
+  .tier li:last-child{border-bottom:0}
+  .tier li svg{flex:0 0 auto;margin-top:3px;color:var(--terra)}
+  .tier li b{font-weight:700;color:var(--ink)}
+  .tier .worth{margin-top:4px;display:inline-block;background:var(--terra-tint);color:var(--terra-deep);border-radius:10px;padding:7px 10px;font-size:12.5px;font-weight:700}
+  .tier .tier-for{margin:14px 0 0;font-size:12.5px;line-height:1.6;color:var(--muted)}
+  .tier .tier-for b{font-weight:800;color:var(--ink-2)}
+  .tier-foot{margin-top:auto;padding-top:18px}
+  .tier.featured{background:var(--green);border-color:var(--green);color:#E8EEE8;box-shadow:0 34px 60px -32px rgba(22,42,35,.75)}
+  .tier.featured .tier-label{background:rgba(240,183,156,.16);color:#F2C3AC}
+  .tier.featured .tier-label i{background:#E9A582}
+  .tier.featured h3,.tier.featured .tier-price{color:#FFF8F0}
+  .tier.featured .tier-price small{color:#A8B8AF}
+  .tier.featured .tier-meta{border-color:rgba(255,255,255,.15);color:#D9E2DA}
+  .tier.featured li{color:#D9E2DA;border-color:rgba(255,255,255,.12)}
+  .tier.featured li b{color:#FFF8F0}
+  .tier.featured li svg{color:#9EBE9A}
+  .tier.featured .worth{background:rgba(240,183,156,.14);color:#F4C7B0}
+  .tier.featured .tier-for{color:#A8B8AF}
+  .tier.featured .tier-for b{color:#D9E2DA}
+  .tier-flag{position:absolute;top:-13px;right:20px;background:var(--terra);color:#FFF8F2;font-size:11.5px;font-weight:800;letter-spacing:.03em;padding:5px 12px;border-radius:999px;box-shadow:0 10px 20px -10px rgba(189,87,49,.8)}
+  .common{margin-top:18px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px;padding:16px 20px;border-radius:18px;background:rgba(255,253,248,.75);border:1px solid var(--line)}
+  .common b{font-size:13px;font-weight:800;color:var(--green);letter-spacing:.01em}
+  .common span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink-2)}
+  .common span svg{color:var(--terra)}
+
+  .ptable-wrap{margin-top:22px;border:1px solid var(--line);border-radius:22px;background:var(--paper);overflow:hidden;box-shadow:var(--shadow-s)}
+  .ptable{width:100%;border-collapse:collapse;font-size:13.5px}
+  .ptable caption{padding:16px 20px 4px;text-align:left;font-size:12px;font-weight:800;letter-spacing:.1em;color:var(--terra);text-transform:uppercase}
+  .ptable th,.ptable td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+  .ptable thead th{font-size:12.5px;font-weight:800;color:var(--muted);letter-spacing:.02em;background:#FAF5EB;border-bottom:1px solid var(--line-strong)}
+  .ptable thead th:nth-child(2),.ptable td:nth-child(2),
+  .ptable thead th:nth-child(3),.ptable td:nth-child(3),
+  .ptable thead th:nth-child(4),.ptable td:nth-child(4){text-align:center}
+  .ptable tbody th{font-weight:700;color:var(--ink-2);white-space:nowrap}
+  .ptable tbody td{color:var(--ink-2);text-align:center}
+  .ptable tbody td.hi{font-weight:800;color:var(--terra-deep)}
+  .ptable tbody tr:last-child th,.ptable tbody tr:last-child td{border-bottom:0}
+  .ptable .dash{color:#B7AE9D}
+  .pkg-notes{margin-top:22px;padding:20px 22px;border-radius:20px;background:rgba(255,253,248,.72);border:1px solid var(--line)}
+  .pkg-notes h3{font-size:14px;font-weight:800;letter-spacing:.02em}
+  .pkg-notes ul{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:8px}
+  .pkg-notes li{position:relative;padding-left:14px;font-size:13px;line-height:1.7;color:var(--muted)}
+  .pkg-notes li::before{content:"";position:absolute;left:0;top:9px;width:5px;height:5px;border-radius:50%;background:var(--terra)}
+
+  /* ---------- cta band ---------- */
+  .cta-band{background:linear-gradient(155deg,#1A322A 0%,#12241D 60%,#0E1D17 100%);color:#D9E2DA;padding:56px 0;position:relative;overflow:hidden}
+  .cta-band::before{content:"";position:absolute;left:-120px;bottom:-160px;width:420px;height:420px;border-radius:50%;background:radial-gradient(circle,rgba(149,172,147,.22) 0%,rgba(149,172,147,0) 68%);pointer-events:none}
+  .cta-grid{display:grid;grid-template-columns:1fr;gap:28px;align-items:center;position:relative;z-index:1}
+  .cta-thumb{max-width:320px;width:100%;margin-inline:auto;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 30px 60px -24px rgba(0,0,0,.6)}
+  .cta-thumb img{width:100%}
+  .cta-band .eyebrow{color:#E9A582}
+  .cta-band .eyebrow::before{background:#E9A582}
+  .cta-band h2{color:#FFF8F0}
+  .cta-band p{margin:14px 0 0;font-size:15px;line-height:1.75;color:#BFCBC2;max-width:36em}
+  .cta-points{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:8px}
+  .cta-points li{display:flex;align-items:flex-start;gap:9px;font-size:13.5px;line-height:1.6;color:#CBD6CE}
+  .cta-points svg{flex:0 0 auto;margin-top:3px;color:#9EBE9A}
+  .cta-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-top:24px}
+  .cta-link{font-size:13px;font-weight:700;color:#B9C6BD;text-decoration:underline;text-underline-offset:4px}
+  .cta-link:hover{color:#FFF8F0}
+
+  /* ---------- faq ---------- */
+  .faq-list{max-width:840px;margin-top:28px}
+  .faq{border:1px solid var(--line);border-radius:18px;background:var(--paper);margin-bottom:10px;overflow:hidden;box-shadow:0 10px 24px -22px rgba(27,42,35,.4)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;align-items:flex-start;gap:12px;padding:19px 20px;font-size:15.5px;font-weight:700;line-height:1.5;color:var(--green)}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary .q{flex:0 0 auto;font-size:12px;font-weight:800;letter-spacing:.08em;color:var(--terra);margin-top:3px}
+  .faq summary .ic{margin-left:auto;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--sage-tint);color:var(--green);display:grid;place-items:center;font-size:14px;font-weight:800;line-height:1;transition:transform .18s ease}
+  .faq[open] summary .ic{transform:rotate(45deg);background:var(--terra-tint);color:var(--terra-deep)}
+  .faq .a{padding:0 20px 20px 46px;font-size:14.5px;line-height:1.8;color:#505C54}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--green-deep);color:#B9C6BD;padding:48px 0 30px}
+  .foot-top{display:grid;grid-template-columns:1fr;gap:26px}
+  .foot-brand .brand-name{color:#FFF8F0}
+  .foot-brand .brand-name small{color:#8FA198}
+  .foot-brand .brand-mark{background:#FFF6EB;color:var(--green)}
+  .foot-brand p{margin:12px 0 0;font-size:13px;line-height:1.7;color:#9FB1A6;max-width:24em}
+  .foot-links{display:flex;flex-wrap:wrap;gap:8px 18px}
+  .foot-links a{font-size:13px;font-weight:600;color:#CBD6CE;text-decoration:none}
+  .foot-links a:hover{color:#FFF8F0;text-decoration:underline;text-underline-offset:3px}
+  .foot-notice{margin-top:24px;padding-top:20px;border-top:1px solid rgba(255,255,255,.1);display:grid;gap:6px}
+  .foot-notice p{margin:0;font-size:12px;line-height:1.75;color:#8FA198}
+  .foot-bottom{margin-top:24px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:11.5px;color:#7C8E84;letter-spacing:.02em}
+
+  /* ---------- mobile sticky CTA ---------- */
+  .mobile-cta{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;gap:9px;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,253,248,.94);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-top:1px solid var(--line);box-shadow:0 -12px 30px -20px rgba(27,42,35,.4)}
+  .mobile-cta .btn{flex:1;min-height:50px;padding:0 10px;font-size:14.5px;border-radius:14px}
+
+  @media (min-width:600px){
+    .cards-3{grid-template-columns:repeat(3,1fr)}
+    .steps{grid-template-columns:repeat(2,1fr)}
+  }
+  @media (min-width:860px){
+    .section{padding:84px 0}
+    .wrap{width:min(var(--max), 100% - 64px)}
+    .top-cta{display:inline-flex}
+    .hero{padding:48px 0 62px}
+    .hero-grid{grid-template-columns:1.02fr .98fr;gap:48px}
+    .ba{margin-top:0}
+    .check-shell{padding:40px 38px}
+    .check-grid{grid-template-columns:1.04fr .96fr;gap:32px;align-items:start}
+    .result{position:sticky;top:84px}
+    .tiers{grid-template-columns:repeat(3,1fr);gap:16px}
+    .tier.featured{transform:translateY(-8px)}
+    .cta-grid{grid-template-columns:300px 1fr;gap:44px}
+    .cta-thumb{max-width:none}
+    .foot-top{grid-template-columns:1.1fr 1fr;gap:40px}
+  }
+  @media (min-width:1000px){
+    .nav{display:flex}
+    .steps{grid-template-columns:repeat(4,1fr)}
+    .process-2{grid-template-columns:1.05fr .95fr;gap:22px}
+  }
+  @media (max-width:859px){
+    body{padding-bottom:80px}
+    .mobile-cta{display:flex}
+    .ptable-wrap{display:none}
+    .faq .a{padding-left:20px}
+  }
+  @media (max-width:620px){
+    .ba-tag .tag-sub{display:none}
+    .ba-tag{padding:6px 10px;font-size:11px;top:10px}
+    .ba-tag.before{left:10px}
+    .ba-tag.after{right:10px}
+    .ba-handle{width:42px;height:42px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{transition-duration:.001ms !important;animation-duration:.001ms !important}
+  }
+</style>
+</head>
+<body>
+
+<script>
+/* ============================================================
+   디테일랩 랜딩 — 크몽 링크 설정 (고칠 곳은 이 한 줄이 전부입니다)
+   · 지금 값  : 크몽에 공개된 승인 서비스 #980002
+   · 승인 후  : "#980584" 서비스가 승인되면 아래 주소를
+                "https://kmong.com/gig/980584" 로 바꾸기만 하면
+                페이지의 모든 '크몽에서 의뢰하기' 버튼이 한 번에 바뀝니다.
+   ============================================================ */
+const KMONG_SERVICE_URL = "https://kmong.com/gig/980002";
+</script>
+
+<!-- ================= TOP BAR ================= -->
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#top" aria-label="디테일랩 DETAIL LAB 홈으로">
+      <span class="brand-mark" aria-hidden="true">D</span>
+      <span class="brand-name">디테일랩<small>DETAIL LAB</small></span>
+    </a>
+    <nav class="nav" aria-label="페이지 섹션">
+      <a href="#compare">비교 사례</a>
+      <a href="#process">제작 과정</a>
+      <a href="#check">무료 자가진단</a>
+      <a href="#packages">패키지</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-dark top-cta" href="https://kmong.com/gig/980002" data-kmong target="_blank" rel="noopener noreferrer">크몽에서 의뢰하기</a>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- ================= HERO ================= -->
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <span class="hero-pill"><i aria-hidden="true"></i>상세페이지 · AI 연출컷 제작</span>
+      <h1>스튜디오 촬영 없이도,<br><em>스마트폰 사진 한 장</em>이면<br>충분합니다.</h1>
+      <p class="hero-lead">어수선한 주방에서 찍은 상품 사진 1장을, 첫 화면에서 눈에 띄는 AI 연출컷과 모바일 상세페이지로 정리해 드립니다. 영업일 기준 48시간 안에 초안을 먼저 보내드려요.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="https://kmong.com/gig/980002" data-kmong target="_blank" rel="noopener noreferrer">크몽에서 작업 의뢰하기
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="btn btn-ghost" href="#check">무료 자가진단 해보기</a>
+      </div>
+      <ul class="chips" aria-label="포함 사항 요약">
+        <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>AI 연출컷 4장</li>
+        <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>48시간 내 초안</li>
+        <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>수정 1~2회</li>
+        <li><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>상업적 이용 가능</li>
+      </ul>
+    </div>
+
+    <div class="ba" id="ba" style="--pos:55%">
+      <div class="ba-frame" id="baFrame" aria-label="스마트폰 원본 사진과 AI 스튜디오컷 비교. 좌우로 밀어서 비교할 수 있습니다.">
+        <img class="ba-img ba-after" src="assets/hero-after.jpg" width="1152" height="864" alt="AI 스튜디오컷: 크림색 세라믹 텀블러가 따뜻한 스튜디오 배경의 트래버틴 받침 위에 놓인 모습">
+        <div class="ba-layer-before" aria-hidden="true">
+          <img class="ba-img" src="assets/hero-before.jpg" width="1152" height="864" alt="">
+          <span class="ba-tag before"><i></i>BEFORE<span class="tag-sub">&nbsp;· 스마트폰 원본</span></span>
+        </div>
+        <span class="ba-tag after"><i></i>AFTER<span class="tag-sub">&nbsp;· AI 스튜디오컷</span></span>
+        <div class="ba-divider" aria-hidden="true"></div>
+        <button class="ba-handle" id="baHandle" type="button" role="slider" aria-valuemin="0" aria-valuemax="100" aria-valuenow="55" aria-label="전후 사진 비교 위치 (좌우 방향키로 조절)">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg>
+        </button>
+      </div>
+      <div class="ba-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+        손가락으로 밀어서 전후 비교
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+      </div>
+      <p class="ba-caption">제작 예시 · 예시 상품은 브랜드·로고가 없는 가상의 제품입니다.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= COMPARE ================= -->
+<section class="section" id="compare">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Before → After</span>
+      <h2>같은 상품, 전혀 다른 첫인상</h2>
+      <p class="sub">사진 한 장과 구성 방식만 바꿨을 뿐인데, 등록 화면에서 보이는 인상은 이렇게 달라집니다.</p>
+    </div>
+
+    <figure class="figure">
+      <img src="assets/compare-before-after.jpg" width="1200" height="900" loading="lazy" alt="비포애프터 비교 이미지. 왼쪽은 어수선한 주방에서 찍은 스마트폰 원본 사진, 오른쪽은 AI 스튜디오컷과 모바일 상세페이지 레이아웃 예시.">
+      <figcaption>제작 예시 이미지 · 예시 상품은 브랜드·로고가 없는 가상의 제품입니다.</figcaption>
+    </figure>
+
+    <div class="cards-3">
+      <article class="point">
+        <span class="num">01</span>
+        <h3>배경 정리</h3>
+        <p>주방·책상 위 어수선한 사물을 걷어내고, 상품만 남는 스튜디오 배경으로 정리합니다.</p>
+      </article>
+      <article class="point">
+        <span class="num">02</span>
+        <h3>조명 보정</h3>
+        <p>어둡고 누런 실내 조명을 따뜻한 자연광 톤으로 맞춰 상품 본래의 색을 살립니다.</p>
+      </article>
+      <article class="point">
+        <span class="num">03</span>
+        <h3>구매 설득 카피</h3>
+        <p>첫 3초를 잡는 훅 카피부터 핵심 포인트, 옵션·배송 안내까지 등록 순서대로 구성합니다.</p>
+      </article>
+    </div>
+
+    <div class="notice">
+      <b>AI 연출컷 안내</b> — AFTER 컷은 실제 상품 사진을 바탕으로 배경과 조명을 새로 연출한 AI 이미지입니다. 로고·자수·재질 등 미세한 디테일은 실제 상품과 조금 다를 수 있어, 상세페이지에는 실사 보정컷을 함께 넣고 최종 등록 전 실사 대조를 권해 드립니다.
+    </div>
+
+    <details class="more">
+      <summary>세로형 카드로 보기 (인스타그램용 1080×1350)</summary>
+      <figure class="more-card">
+        <img src="assets/insta-compare.jpg" width="1080" height="1350" loading="lazy" alt="세로형 비포애프터 카드 이미지. 같은 상품, 전혀 다른 첫인상이라는 문구와 스마트폰 원본·AI 스튜디오컷 비교.">
+        <figcaption>제작 예시 이미지 · 예시 상품은 브랜드·로고가 없는 가상의 제품입니다.</figcaption>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<!-- ================= PROCESS ================= -->
+<section class="section band" id="process">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">How it works</span>
+      <h2>이렇게 진행합니다</h2>
+      <p class="sub">결제 후 크몽 채팅으로 사진과 요청 사항만 보내주시면 됩니다. 별도 방문이나 화상 미팅은 없어요.</p>
+    </div>
+
+    <div class="steps">
+      <article class="step">
+        <span class="n" aria-hidden="true">01</span>
+        <h3>사진 전달</h3>
+        <p>결제 후 크몽 채팅으로 상품 사진 3~5장과 요청 사항을 보내주세요. 폰 사진 1장이어도 먼저 확인 후 가능한 범위를 안내드립니다.</p>
+      </article>
+      <article class="step">
+        <span class="n" aria-hidden="true">02</span>
+        <h3>초안 전달</h3>
+        <p>영업일 기준 48시간 안에 AI 연출컷과 상세페이지(또는 카피) 초안을 먼저 보내드립니다.</p>
+      </article>
+      <article class="step">
+        <span class="n" aria-hidden="true">03</span>
+        <h3>수정</h3>
+        <p>패키지에 포함된 횟수만큼 문구·배치·컷 선택을 수정해 드립니다. 스탠다드 1회 · 디럭스 2회 · 프리미엄 상품별 1회.</p>
+      </article>
+      <article class="step">
+        <span class="n" aria-hidden="true">04</span>
+        <h3>최종 파일 전달</h3>
+        <p>모바일 상세페이지 HTML, 연출컷 이미지(JPG/PNG), 카피·해시태그 문서를 크몽 채팅으로 전달해 드립니다.</p>
+      </article>
+    </div>
+
+    <div class="process-2">
+      <div class="prep">
+        <span class="pill"><i aria-hidden="true"></i>의뢰인 준비사항</span>
+        <h3>결제 후 크몽 채팅으로 아래 내용을 보내주세요</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>상품 사진 3~5장</b> — 밝은 곳에서 찍은 앞면·뒷면·디테일 컷</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>상품명</b>(또는 임시 이름)과 <b>핵심 포인트 2~3가지</b></span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>판매처</b> — 스마트스토어 / 에이블리 / 쿠팡 / 기타</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>원하는 분위기</b> — 밝고 깔끔한 스튜디오 / 따뜻한 카페·일상 / 미니멀 등</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>참고 이미지·강조 문구·실측/소재/구성 정보</b> (있으면 함께 보내주세요)</span></li>
+        </ul>
+        <p class="fine">※ 로고·상표가 들어간 사진은 사용 권한이 있는 상품 사진만 보내주세요.<br>※ 사진 확인 후 추가 협의가 필요한 경우, 작업 시작 전에 크몽 채팅으로 먼저 안내드립니다.</p>
+      </div>
+
+      <figure class="figure">
+        <img src="assets/guide-process.jpg" width="1200" height="900" loading="lazy" alt="진행 절차와 의뢰인 준비사항 안내 이미지. 사진 전달, 초안 전달, 수정, 최종 파일 전달의 4단계.">
+        <figcaption>크몽 서비스에 함께 올라가는 진행 안내 이미지</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ================= SELF CHECK ================= -->
+<section class="section" id="check">
+  <div class="wrap">
+    <div class="check-shell">
+      <div class="check-grid">
+        <div>
+          <span class="eyebrow">Free self-check</span>
+          <h2>내 상세페이지, 30초 자가진단</h2>
+          <p class="sub">해당하는 항목을 체크해 보세요. 체크한 개수에 맞는 패키지를 바로 알려드립니다. 입력한 내용은 어디에도 전송·저장되지 않습니다.</p>
+
+          <div class="cl-list" role="group" aria-labelledby="checkTitle">
+            <span id="checkTitle" class="sr-only">상세페이지 자가진단 5문항</span>
+
+            <label class="cl-item">
+              <input class="cl-input" type="checkbox" data-cl>
+              <span class="cl-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span class="cl-text"><strong>첫 3초 안에 시선을 끄는 첫 화면(훅)이 있나요?</strong><small>첫 이미지와 첫 문장에서 무엇을 파는지 바로 보이나요?</small></span>
+            </label>
+
+            <label class="cl-item">
+              <input class="cl-input" type="checkbox" data-cl>
+              <span class="cl-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span class="cl-text"><strong>모바일 화면에서 글자가 잘 읽히나요?</strong><small>폰트 크기·줄바꿈·여백이 스마트폰에서 무리 없나요?</small></span>
+            </label>
+
+            <label class="cl-item">
+              <input class="cl-input" type="checkbox" data-cl>
+              <span class="cl-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span class="cl-text"><strong>상품 사진의 배경과 조명이 깔끔하게 정리되어 있나요?</strong><small>어수선한 배경이나 어두운 조명이 그대로 쓰이지 않았나요?</small></span>
+            </label>
+
+            <label class="cl-item">
+              <input class="cl-input" type="checkbox" data-cl>
+              <span class="cl-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span class="cl-text"><strong>광고에 쓸 썸네일(배너)이 따로 준비되어 있나요?</strong><small>상세페이지와 별개로 광고·목록에 쓸 이미지가 있나요?</small></span>
+            </label>
+
+            <label class="cl-item">
+              <input class="cl-input" type="checkbox" data-cl>
+              <span class="cl-box" aria-hidden="true"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.2 4.2L19 7"/></svg></span>
+              <span class="cl-text"><strong>여러 상품의 페이지가 같은 톤으로 통일되어 있나요?</strong><small>상품마다 배경·서체·레이아웃이 제각각이 아닌가요?</small></span>
+            </label>
+          </div>
+
+          <div class="cl-tools">
+            <span class="cl-count" id="clCount">0 / 5개 체크됨</span>
+            <button class="cl-reset" type="button" id="clReset">모두 지우고 다시 체크</button>
+          </div>
+        </div>
+
+        <aside class="result" id="result" aria-live="polite">
+          <div class="res-top">
+            <div>
+              <div class="res-label">MY READINESS SCORE</div>
+              <div class="res-score"><b id="resNum">0</b><span>/ 5</span></div>
+            </div>
+            <div class="res-dots" aria-hidden="true">
+              <i></i><i></i><i></i><i></i><i></i>
+            </div>
+          </div>
+          <div class="res-bar" aria-hidden="true"><i id="resBar"></i></div>
+
+          <div class="res-body">
+            <span class="res-tier" id="resTier">추천 패키지 · 스탠다드</span>
+            <div class="res-price"><span id="resPrice">29만 원</span><small id="resPriceSub">290,000원 · VAT 포함</small></div>
+            <ul class="res-lines">
+              <li id="resLine1">아직 첫인상을 잡는 기본기가 비어 있는 항목이 많아요.</li>
+              <li id="resLine2">상품 1종을 제대로 정리하는 스탠다드(29만 원)부터 시작하는 걸 추천합니다.</li>
+            </ul>
+            <div class="res-cta">
+              <a class="btn btn-cream btn-sm" href="#packages" id="resPkgLink">패키지 비교표 보기</a>
+              <a class="btn btn-sm" href="https://kmong.com/gig/980002" data-kmong target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,.1);color:#FFF6EB;border:1.5px solid rgba(255,255,255,.24)">크몽에서 의뢰하기</a>
+            </div>
+            <p class="res-privacy">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/></svg>
+              <span>이 진단은 지금 보는 브라우저 안에서만 계산됩니다. 이름·전화번호·이메일을 받지 않고, 어디에도 저장·전송하지 않아요.</span>
+            </p>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= PACKAGES ================= -->
+<section class="section band" id="packages">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">Packages</span>
+      <h2>패키지 3단 구성</h2>
+      <p class="sub">상품 1종부터 셀러 묶음 3종까지, 원하는 범위로 선택하세요. 표시 가격은 부가가치세(VAT) 포함 금액입니다.</p>
+    </div>
+
+    <div class="tiers">
+      <!-- STANDARD -->
+      <article class="tier" id="tier-standard">
+        <span class="tier-label"><i aria-hidden="true"></i>STANDARD</span>
+        <h3>스탠다드 상세페이지<br>연출컷 4장</h3>
+        <div class="tier-price">29만 원<small>290,000원 · VAT 포함</small></div>
+        <div class="tier-meta">작업일 2일 · 수정 1회 · 시안 1개</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>AI 스튜디오·라이프스타일컷 <b>4장</b></span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>모바일 <b>상세페이지 HTML 1종</b> (실사 보정컷 포함)</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>시세 조사 메모</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>등록 카피 + 해시태그</span></li>
+        </ul>
+        <p class="tier-for"><b>이런 분께</b> — 첫 상품 1종을 제대로 정리해 등록하고 싶을 때</p>
+        <div class="tier-foot">
+          <a class="btn btn-dark btn-sm btn-block" href="https://kmong.com/gig/980002" data-kmong data-tier-link="standard" target="_blank" rel="noopener noreferrer">이 패키지로 의뢰하기</a>
+        </div>
+      </article>
+
+      <!-- DELUXE -->
+      <article class="tier" id="tier-deluxe">
+        <span class="tier-label"><i aria-hidden="true"></i>DELUXE</span>
+        <h3>광고 썸네일 3종 +<br>플랫폼 세팅안</h3>
+        <div class="tier-price">49만 원<small>490,000원 · VAT 포함</small></div>
+        <div class="tier-meta">작업일 3일 · 수정 2회 · 시안 1개</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>스탠다드 전체 포함</b></span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>광고 썸네일 <b>3종</b></span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>플랫폼별 세팅안 (스마트스토어 · 에이블리 · 쿠팡)</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>수정 <b>2회</b> · 작업일 3일</span></li>
+        </ul>
+        <p class="tier-for"><b>이런 분께</b> — 상세페이지와 광고 썸네일·플랫폼 세팅을 한 번에 챙기고 싶을 때</p>
+        <div class="tier-foot">
+          <a class="btn btn-dark btn-sm btn-block" href="https://kmong.com/gig/980002" data-kmong data-tier-link="deluxe" target="_blank" rel="noopener noreferrer">이 패키지로 의뢰하기</a>
+        </div>
+      </article>
+
+      <!-- PREMIUM -->
+      <article class="tier featured" id="tier-premium">
+        <span class="tier-flag">셀러 묶음 3종</span>
+        <span class="tier-label"><i aria-hidden="true"></i>PREMIUM</span>
+        <h3>셀러 묶음<br>상품 3종 일괄 제작</h3>
+        <div class="tier-price">99만 원<small>990,000원 · VAT 포함</small></div>
+        <div class="tier-meta">작업일 5일 · 상품별 수정 1회 · 시안 3개</div>
+        <ul>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span><b>상품 3종</b> 스탠다드 일괄 제작</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>상품당 연출컷 <b>5장</b> (기본 4장 + 1장 추가)</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>시리즈 <b>톤앤매너 통일</b> (배경·서체·레이아웃)</span></li>
+          <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg><span>상품별 등록 카피·시세 메모·상세페이지 HTML 각 1종</span></li>
+        </ul>
+        <span class="worth">단품 3종 87만 원 + 연출컷 3장 15만 원 상당 = 102만 원 상당 → 99만 원</span>
+        <p class="tier-for"><b>이런 분께</b> — 판매 중인 상품 여러 개를 같은 톤으로 정리하고 싶을 때</p>
+        <div class="tier-foot">
+          <a class="btn btn-cream btn-sm btn-block" href="https://kmong.com/gig/980002" data-kmong data-tier-link="premium" target="_blank" rel="noopener noreferrer">이 패키지로 의뢰하기</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="common">
+      <b>모든 패키지 공통</b>
+      <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>원본 파일 제공</span>
+      <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>보정 작업</span>
+      <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>상업적 이용 가능</span>
+      <span><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>주말 작업 가능</span>
+    </div>
+
+    <div class="ptable-wrap">
+      <table class="ptable">
+        <caption>항목별 비교표 · 금액은 부가가치세(VAT) 포함</caption>
+        <thead>
+          <tr>
+            <th scope="col">항목</th>
+            <th scope="col">스탠다드</th>
+            <th scope="col">디럭스</th>
+            <th scope="col">프리미엄</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><th scope="row">가격 (VAT 포함)</th><td class="hi">290,000원</td><td class="hi">490,000원</td><td class="hi">990,000원</td></tr>
+          <tr><th scope="row">작업일</th><td>2일</td><td>3일</td><td>5일</td></tr>
+          <tr><th scope="row">수정 횟수</th><td>1회</td><td>2회</td><td>상품별 1회</td></tr>
+          <tr><th scope="row">시안 개수</th><td>1개</td><td>1개</td><td>3개</td></tr>
+          <tr><th scope="row">대상 상품</th><td>1종</td><td>1종</td><td>3종 일괄</td></tr>
+          <tr><th scope="row">AI 연출컷</th><td>4장</td><td>4장</td><td>상품당 5장</td></tr>
+          <tr><th scope="row">모바일 상세페이지 HTML</th><td>1종</td><td>1종</td><td>상품별 1종</td></tr>
+          <tr><th scope="row">등록 카피 · 해시태그</th><td>포함</td><td>포함</td><td>상품별 포함</td></tr>
+          <tr><th scope="row">광고 썸네일 3종</th><td class="dash">–</td><td>포함</td><td class="dash">–</td></tr>
+          <tr><th scope="row">플랫폼별 세팅안</th><td class="dash">–</td><td>포함</td><td class="dash">–</td></tr>
+          <tr><th scope="row">시리즈 톤앤매너 통일</th><td class="dash">–</td><td class="dash">–</td><td>포함</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="pkg-notes">
+      <h3>의뢰 전에 꼭 알아두세요</h3>
+      <ul>
+        <li>표시 가격은 부가가치세(VAT) 포함 금액입니다. 크몽 결제 화면에서 플랫폼 결제 수수료가 추가될 수 있습니다.</li>
+        <li>위 3단 패키지는 크몽 서비스 기준입니다. 크몽 승인이 끝나는 대로 모든 '크몽에서 의뢰하기' 버튼이 해당 패키지 페이지로 연결됩니다. 지금 버튼을 누르면 크몽에 공개된 현재 서비스 페이지로 이동합니다.</li>
+        <li>모든 상담·결제·파일 전달은 크몽 채팅과 크몽 결제를 통해서만 진행합니다. 크몽 밖의 직접 결제는 진행하지 않습니다.</li>
+        <li>상품 사진 매수와 난이도에 따라 작업 전 견적을 조정할 수 있으며, 작업 시작 후에는 합의한 금액에서 변경하지 않습니다.</li>
+        <li>실제 고객 후기와 작업 건수는 아직 없어 표기하지 않았습니다. 동의를 받은 실제 후기만 추후에 추가합니다.</li>
+      </ul>
+    </div>
+
+    <details class="more">
+      <summary>크몽에 올라간 패키지 안내 이미지 보기</summary>
+      <figure class="more-card" style="max-width:760px">
+        <img src="assets/guide-packages.jpg" width="1200" height="900" loading="lazy" alt="패키지 3단 구성 안내 이미지. 스탠다드 290,000원, 디럭스 490,000원, 프리미엄 990,000원.">
+        <figcaption>가격은 크몽 결제 화면 기준이며 부가세가 포함된 금액입니다. 예시 상품은 가상의 제품입니다.</figcaption>
+      </figure>
+    </details>
+  </div>
+</section>
+
+<!-- ================= CTA BAND ================= -->
+<section class="cta-band">
+  <div class="wrap cta-grid">
+    <div class="cta-thumb">
+      <img src="assets/kmong-thumb-652x488.png" width="652" height="488" loading="lazy" alt="크몽 대표 이미지. 사진 1장이 상세페이지로, AI 연출컷까지 한 번에.">
+    </div>
+    <div>
+      <span class="eyebrow">Order on Kmong</span>
+      <h2>상담과 결제는 크몽에서 안전하게</h2>
+      <p>상품 사진과 요청 사항은 크몽 채팅으로 주고받고, 대금은 크몽 결제를 거쳐 정산됩니다. 별도 연락처로 유도하지 않습니다.</p>
+      <ul class="cta-points">
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>주문·수정·파일 전달 모두 크몽 채팅으로</li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>결제 금액과 환불 규정은 크몽 안내 기준</li>
+        <li><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7"/></svg>영업일 기준 48시간 안에 초안 전달</li>
+      </ul>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://kmong.com/gig/980002" data-kmong target="_blank" rel="noopener noreferrer">크몽에서 작업 의뢰하기
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+        </a>
+        <a class="cta-link" href="https://kmong.com/@%EC%B0%BD%EC%B0%BD%ED%95%9C%EB%8B%AC%EA%B1%806365" target="_blank" rel="noopener noreferrer">크몽 프로필에서 다른 서비스 보기</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="section" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">FAQ</span>
+      <h2>자주 묻는 질문</h2>
+    </div>
+
+    <div class="faq-list">
+      <details class="faq" open>
+        <summary><span class="q">Q1</span><span>스마트폰으로 찍은 사진만 있어도 되나요?</span><span class="ic" aria-hidden="true">+</span></summary>
+        <div class="a">네, 괜찮습니다. 밝은 자연광이나 실내 조명 아래에서 찍은 사진 3~5장이면 시작할 수 있고, 사진이 1장뿐이어도 먼저 확인한 뒤 가능한 범위를 안내드립니다. 상품의 로고·패턴·재질이 선명하게 보이는 컷일수록 결과물이 좋아집니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary><span class="q">Q2</span><span>AI 연출컷은 실제 상품과 똑같이 나오나요?</span><span class="ic" aria-hidden="true">+</span></summary>
+        <div class="a">완전히 똑같지는 않을 수 있습니다. 실제 상품 사진을 바탕으로 배경과 조명을 새로 연출한 AI 이미지라 로고·자수·질감 등 미세한 부분이 조금 다르게 보일 수 있습니다. 그래서 상세페이지에는 실제 사진(보정본)을 함께 넣고, 최종 등록 전 실사와 대조해 확인하시길 권장합니다.</div>
+      </details>
+
+      <details class="faq">
+        <summary><span class="q">Q3</span><span>수정은 몇 번까지 가능한가요?</span><span class="ic" aria-hidden="true">+</span></summary>
+        <div class="a">스탠다드와 프리미엄은 1회, 디럭스는 2회까지 무상으로 포함됩니다. 문구·배치·컷 선택·색감 조정 등 범위 안의 수정이며, 콘셉트 변경이나 상품 교체는 별도 협의입니다. (프리미엄은 상품별 1회)</div>
+      </details>
+
+      <details class="faq">
+        <summary><span class="q">Q4</span><span>어떤 파일로 받게 되나요?</span><span class="ic" aria-hidden="true">+</span></summary>
+        <div class="a">모바일 상세페이지 HTML 1종, 연출컷 이미지(JPG/PNG), 카피·해시태그 문서를 드립니다. 상세페이지는 이미지와 문구가 한 파일에 담긴 HTML 형태로 크몽 채팅을 통해 전달해 드립니다.</div>
+      </details>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div class="foot-brand">
+        <a class="brand" href="#top" aria-label="맨 위로">
+          <span class="brand-mark" aria-hidden="true">D</span>
+          <span class="brand-name">디테일랩<small>DETAIL LAB</small></span>
+        </a>
+        <p>스마트폰 사진 한 장으로 AI 연출컷과 모바일 상세페이지를 제작합니다.</p>
+      </div>
+      <nav class="foot-links" aria-label="바닥글 메뉴">
+        <a href="#compare">비교 사례</a>
+        <a href="#process">제작 과정</a>
+        <a href="#check">무료 자가진단</a>
+        <a href="#packages">패키지</a>
+        <a href="#faq">FAQ</a>
+        <a href="https://kmong.com/@%EC%B0%BD%EC%B0%BD%ED%95%9C%EB%8B%AC%EA%B1%806365" target="_blank" rel="noopener noreferrer">크몽 프로필</a>
+      </nav>
+    </div>
+    <div class="foot-notice">
+      <p>· 이 페이지의 예시 이미지는 제작 예시이며, 예시 상품은 브랜드·로고가 없는 가상의 제품입니다. AI 연출컷은 실제 상품 사진을 바탕으로 배경과 조명을 새로 연출한 이미지입니다.</p>
+      <p>· 실제 고객 후기와 작업 건수는 아직 없어 표기하지 않았습니다. 동의를 받은 실제 후기만 추가합니다.</p>
+      <p>· 모든 상담·결제·파일 전달은 크몽을 통해서만 진행하며, 이 페이지는 개인 연락처를 안내하지 않습니다.</p>
+      <p>· 표시 가격은 부가가치세(VAT) 포함 금액이며, 크몽 결제 화면에서 플랫폼 수수료가 추가될 수 있습니다.</p>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 디테일랩 DETAIL LAB</span>
+      <span>상세페이지 · AI 연출컷 제작</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ================= MOBILE STICKY CTA ================= -->
+<div class="mobile-cta" role="complementary" aria-label="빠른 메뉴">
+  <a class="btn btn-ghost" href="#check">무료 자가진단</a>
+  <a class="btn btn-primary" href="https://kmong.com/gig/980002" data-kmong target="_blank" rel="noopener noreferrer">크몽에서 의뢰하기</a>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ---------- 1) 크몽 링크 일괄 적용 (KMONG_SERVICE_URL 한 곳만 바꾸면 전체 반영) ---------- */
+  var kmongLinks = document.querySelectorAll("[data-kmong]");
+  for (var i = 0; i < kmongLinks.length; i++) {
+    kmongLinks[i].setAttribute("href", KMONG_SERVICE_URL);
+  }
+
+  /* ---------- 2) Before → After 비교 슬라이더 (외부 라이브러리 없음) ---------- */
+  var ba = document.getElementById("ba");
+  var frame = document.getElementById("baFrame");
+  var handle = document.getElementById("baHandle");
+
+  function setPos(pct) {
+    pct = Math.max(0, Math.min(100, pct));
+    ba.style.setProperty("--pos", pct + "%");
+    handle.setAttribute("aria-valuenow", String(Math.round(pct)));
+  }
+  function posFromEvent(e) {
+    var r = frame.getBoundingClientRect();
+    if (!r.width) return 55;
+    return ((e.clientX - r.left) / r.width) * 100;
+  }
+
+  var dragging = false;
+  frame.addEventListener("pointerdown", function (e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    dragging = true;
+    if (frame.setPointerCapture) {
+      try { frame.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    setPos(posFromEvent(e));
+    e.preventDefault();
+  });
+  frame.addEventListener("pointermove", function (e) {
+    if (!dragging) return;
+    setPos(posFromEvent(e));
+  });
+  function endDrag() { dragging = false; }
+  frame.addEventListener("pointerup", endDrag);
+  frame.addEventListener("pointercancel", endDrag);
+
+  handle.addEventListener("keydown", function (e) {
+    var v = parseFloat(handle.getAttribute("aria-valuenow")) || 55;
+    if (e.key === "ArrowLeft") { setPos(v - 5); e.preventDefault(); }
+    else if (e.key === "ArrowRight") { setPos(v + 5); e.preventDefault(); }
+    else if (e.key === "Home") { setPos(0); e.preventDefault(); }
+    else if (e.key === "End") { setPos(100); e.preventDefault(); }
+  });
+
+  /* ---------- 3) 무료 자가진단 — 브라우저 안에서만 계산 (저장·전송 없음) ---------- */
+  var boxes = Array.prototype.slice.call(document.querySelectorAll("[data-cl]"));
+  var resNum = document.getElementById("resNum");
+  var resBar = document.getElementById("resBar");
+  var dots = document.querySelectorAll(".res-dots i");
+  var resTier = document.getElementById("resTier");
+  var resPrice = document.getElementById("resPrice");
+  var resPriceSub = document.getElementById("resPriceSub");
+  var resLine1 = document.getElementById("resLine1");
+  var resLine2 = document.getElementById("resLine2");
+  var clCount = document.getElementById("clCount");
+  var clReset = document.getElementById("clReset");
+  var resPkgLink = document.getElementById("resPkgLink");
+
+  var TIERS = {
+    standard: {
+      tier: "추천 패키지 · 스탠다드",
+      price: "29만 원",
+      sub: "290,000원 · VAT 포함",
+      line1: "아직 첫인상을 잡는 기본기가 비어 있는 항목이 많아요.",
+      line2: "상품 1종을 제대로 정리하는 스탠다드(29만 원)부터 시작하는 걸 추천합니다.",
+      href: "#tier-standard"
+    },
+    deluxe: {
+      tier: "추천 패키지 · 디럭스",
+      price: "49만 원",
+      sub: "490,000원 · VAT 포함",
+      line1: "기본은 어느 정도 잡혀 있고, 광고 썸네일이나 톤 통일에서 아쉬운 부분이 보여요.",
+      line2: "광고 썸네일 3종과 플랫폼별 세팅안까지 담긴 디럭스(49만 원)가 맞습니다.",
+      href: "#tier-deluxe"
+    },
+    premium: {
+      tier: "추천 패키지 · 프리미엄",
+      price: "99만 원",
+      sub: "990,000원 · VAT 포함",
+      line1: "기본기가 탄탄한 편이에요. 한 상품만 다듬는다면 스탠다드(29만 원)로도 충분해요.",
+      line2: "새 상품을 늘리거나 3종을 같은 톤으로 묶는다면 프리미엄(99만 원)이 효율적입니다.",
+      href: "#tier-premium"
+    }
+  };
+
+  function tierFor(score) {
+    if (score <= 2) return TIERS.standard;
+    if (score === 3) return TIERS.deluxe;
+    return TIERS.premium;
+  }
+
+  function render() {
+    var score = 0;
+    for (var i = 0; i < boxes.length; i++) if (boxes[i].checked) score++;
+
+    var t = tierFor(score);
+    resNum.textContent = String(score);
+    resBar.style.width = (score / boxes.length * 100) + "%";
+    for (var d = 0; d < dots.length; d++) {
+      dots[d].className = d < score ? "on" : "";
+    }
+    resTier.textContent = t.tier;
+    resPrice.textContent = t.price;
+    resPriceSub.textContent = t.sub;
+    resLine1.textContent = t.line1;
+    resLine2.textContent = t.line2;
+    resPkgLink.setAttribute("href", t.href);
+    clCount.textContent = score + " / " + boxes.length + "개 체크됨";
+  }
+
+  for (var b = 0; b < boxes.length; b++) {
+    boxes[b].addEventListener("change", render);
+  }
+  clReset.addEventListener("click", function () {
+    for (var i = 0; i < boxes.length; i++) boxes[i].checked = false;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
